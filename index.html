@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conectando México - Servicios Digitales para Pequeños Comercios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0A192F;
+            --accent-neon: #64FFDA;
+            --accent-gold: #FFD700;
+            --text-light: #E8E8E8;
+            --text-muted: #A8A8A8;
+            --bg-dark: #0F1419;
+            --card-bg: #1A2332;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Estilos generales */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-neon);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-neon);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a3a52 100%);
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(100, 255, 218, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 4rem);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-neon), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-3d {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(100, 255, 218, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-neon), #4ECDC4);
+            color: var(--primary-dark);
+            box-shadow: 0 10px 30px rgba(100, 255, 218, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(100, 255, 218, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(100, 255, 218, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 215, 0, 0.25);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Sección Problema/Solución */
+        .before-after {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--primary-dark) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .before-after-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .before-after-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .before-after-title h2 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: 1rem;
+            color: var(--accent-neon);
+        }
+
+        .before-after-title p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .comparison-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .comparison-item.before {
+            border-color: rgba(255, 100, 100, 0.3);
+        }
+
+        .comparison-item.after {
+            border-color: rgba(100, 255, 218, 0.3);
+            transform: scale(1.05);
+        }
+
+        .comparison-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .comparison-item.before h3 {
+            color: #FF6464;
+        }
+
+        .comparison-item.after h3 {
+            color: var(--accent-neon);
+        }
+
+        .comparison-item ul {
+            list-style: none;
+        }
+
+        .comparison-item li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .comparison-item.before li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #FF6464;
+            font-weight: bold;
+        }
+
+        .comparison-item.after li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-neon);
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-item.after {
+                transform: scale(1);
+            }
+        }
+
+        /* Sección de Servicios */
+        .services {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a3a52 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .services-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .services-title h2 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-neon), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent-neon);
+            box-shadow: 0 20px 50px rgba(100, 255, 218, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-neon);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .service-benefits {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-benefits li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .service-benefits li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-service {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent-neon);
+            border: 1px solid var(--accent-neon);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-service:hover {
+            background: var(--accent-neon);
+            color: var(--primary-dark);
+        }
+
+        /* Sección de Caso de Éxito */
+        .success-case {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--primary-dark) 100%);
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-case::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(100, 255, 218, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .success-case-content {
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .success-case-content h2 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-neon), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .success-case-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .btn-case {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, var(--accent-neon), #4ECDC4);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(100, 255, 218, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-case:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(100, 255, 218, 0.6);
+        }
+
+        .btn-case:active {
+            transform: translateY(-2px);
+        }
+
+        /* Sección de Contacto */
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a3a52 100%);
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(100, 255, 218, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-content h2 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-neon), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info strong {
+            color: var(--accent-neon);
+        }
+
+        .btn-whatsapp-main {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #25D366, #20BA5A);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-whatsapp-main:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        .btn-whatsapp-main:active {
+            transform: translateY(-2px);
+        }
+
+        /* Botón Flotante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #20BA5A);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+            animation: none;
+        }
+
+        .whatsapp-float:active {
+            transform: scale(0.95);
+        }
+
+        .whatsapp-float svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 5px 30px rgba(37, 211, 102, 0.8);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Scroll Animation */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                margin-top: 50px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn-3d {
+                width: 100%;
+            }
+
+            .comparison {
+                gap: 1.5rem;
+            }
+
+            .comparison-item {
+                padding: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 50px;
+                height: 50px;
+            }
+
+            .whatsapp-float svg {
+                width: 25px;
+                height: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <a href="#" class="logo">Conectando México</a>
+        <ul class="nav-links">
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#casos">Casos de Éxito</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>¿Tu negocio se ve tan bien por dentro como por fuera?</h1>
+            <p>Ayudo a pequeños comercios a destacar con páginas web y presencia en Google que venden por ti.</p>
+            <div class="hero-buttons">
+                <button class="btn-3d btn-primary" onclick="scrollToSection('servicios')">Ver Plan Web</button>
+                <button class="btn-3d btn-secondary" onclick="scrollToSection('servicios')">Optimizar mi Google Maps</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Antes y Después -->
+    <section class="before-after">
+        <div class="before-after-container">
+            <div class="before-after-title">
+                <h2>De lo Invisible a lo Irresistible</h2>
+                <p>Mira cómo transformamos negocios locales en referencias digitales</p>
+            </div>
+            <div class="comparison">
+                <div class="comparison-item before scroll-animate">
+                    <h3>Sin Presencia Digital</h3>
+                    <ul>
+                        <li>Clientes no te encuentran en Google</li>
+                        <li>Sin fotos profesionales</li>
+                        <li>Reseñas desorganizadas</li>
+                        <li>Pérdida de ventas potenciales</li>
+                        <li>Competencia te supera</li>
+                    </ul>
+                </div>
+                <div class="comparison-item after scroll-animate">
+                    <h3>Con Nuestros Servicios</h3>
+                    <ul>
+                        <li>Apareces primero en búsquedas locales</li>
+                        <li>Galería profesional de tu negocio</li>
+                        <li>Gestión de reseñas positivas</li>
+                        <li>Clientes nuevos cada mes</li>
+                        <li>Posicionamiento como referencia</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section class="services" id="servicios">
+        <div class="services-container">
+            <div class="services-title">
+                <h2>Servicios Especializados</h2>
+                <p>Soluciones digitales diseñadas para el comercio pequeño mexicano</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">🌐</div>
+                    <h3>Página Web Express</h3>
+                    <p>Sitios vistosos con efectos modernos que convierten visitantes en clientes.</p>
+                    <ul class="service-benefits">
+                        <li>Diseño vistoso y profesional</li>
+                        <li>Botón WhatsApp integrado</li>
+                        <li>Catálogo visual de productos</li>
+                        <li>Efectos parallax y 3D</li>
+                        <li>100% mobile-friendly</li>
+                    </ul>
+                    <div class="service-price">Desde $2,500</div>
+                    <button class="btn-service" onclick="openWhatsApp()">Solicitar Presupuesto</button>
+                </div>
+
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">📍</div>
+                    <h3>Google Maps Pro</h3>
+                    <p>Posicionamiento local que te hace visible donde tus clientes te buscan.</p>
+                    <ul class="service-benefits">
+                        <li>Aparecer primero en búsquedas</li>
+                        <li>Gestión de reseñas reales</li>
+                        <li>Fotos profesionales del negocio</li>
+                        <li>Configuración completa de ficha</li>
+                        <li>Seguimiento mensual</li>
+                    </ul>
+                    <div class="service-price">Plan Mensual Accesible</div>
+                    <button class="btn-service" onclick="openWhatsApp()">Solicitar Presupuesto</button>
+                </div>
+
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">⭐</div>
+                    <h3>Paquete Completo</h3>
+                    <p>Página web + Google Maps + consultoría digital incluida.</p>
+                    <ul class="service-benefits">
+                        <li>Todo lo anterior incluido</li>
+                        <li>Consultoría estratégica</li>
+                        <li>Capacitación en redes</li>
+                        <li>Soporte prioritario</li>
+                        <li>Actualizaciones gratis</li>
+                    </ul>
+                    <div class="service-price">Inversión Especial</div>
+                    <button class="btn-service" onclick="openWhatsApp()">Solicitar Presupuesto</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Caso de Éxito -->
+    <section class="success-case" id="casos">
+        <div class="success-case-content">
+            <h2>Nuestro Caso de Éxito</h2>
+            <p>Conoce cómo transformamos "La Escondida", una tienda local tradicional, en un referente digital que ahora recibe clientes de toda la región.</p>
+            <a href="https://conectandomexicoorg.github.io/La-Escondida/" target="_blank" class="btn-case">Ver Caso de Éxito: La Escondida</a>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section class="contact" id="contacto">
+        <div class="contact-content">
+            <h2>¿Listo para Vender Más?</h2>
+            <p>Hablemos sobre cómo podemos transformar tu negocio en una referencia digital en tu zona.</p>
+            <div class="contact-info">
+                <p><strong>📍 Ubicación:</strong> Puebla, México</p>
+                <p><strong>📱 WhatsApp:</strong> +52 222 866 6665</p>
+                <p><strong>💼 Especializado en:</strong> Pequeños comercios, tiendas, farmacias y negocios locales</p>
+            </div>
+            <a href="https://wa.me/522228666665?text=Hola,%20vi%20tu%20portafolio%20y%20quiero%20mejorar%20la%20imagen%20de%20mi%20negocio" target="_blank" class="btn-whatsapp-main">Contactar por WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/522228666665?text=Hola,%20vi%20tu%20portafolio%20y%20quiero%20mejorar%20la%20imagen%20de%20mi%20negocio" target="_blank" class="whatsapp-float">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004c-1.537 0-2.852-.503-3.822-1.46-.968-.958-1.5-2.245-1.5-3.622 0-2.839 2.311-5.165 5.15-5.165 1.378 0 2.663.528 3.637 1.49.974.961 1.51 2.247 1.51 3.635 0 2.852-2.313 5.165-5.151 5.165zm5.746 13.686c-2.753-1.35-5.022-3.59-6.611-6.395C4.75 15.886 3.54 12.541 3.54 8.996c0-4.339 3.521-7.863 7.861-7.863 2.1 0 4.083.822 5.568 2.316 1.486 1.494 2.305 3.48 2.305 5.547 0 4.339-3.521 7.863-7.861 7.863z"/>
+        </svg>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Conectando México. Dignificando al comercio pequeño mediante impacto visual digital.</p>
+        <p>Servicios digitales especializados para pequeños comercios en México</p>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Scroll to Section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Open WhatsApp
+        function openWhatsApp() {
+            window.open('https://wa.me/522228666665?text=Hola,%20vi%20tu%20portafolio%20y%20quiero%20mejorar%20la%20imagen%20de%20mi%20negocio', '_blank');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.borderBottomColor = 'rgba(100, 255, 218, 0.2)';
+            } else {
+                nav.style.borderBottomColor = 'rgba(100, 255, 218, 0.1)';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
